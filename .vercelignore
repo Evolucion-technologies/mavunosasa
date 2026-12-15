@@ -1,0 +1,15 @@
+# Never publish env files or secrets
+.env
+.env.*
+**/.env
+**/.env.*
+# Dependencies, build caches, VCS
+**/node_modules
+**/.git
+**/.vercel
+**/.DS_Store
+# Internal documents / archives
+*.docx
+*.pdf
+*.zip
+*.code-workspace
