@@ -44,9 +44,11 @@
     <meta name="application-name" content="MavunoSasa">
     <meta name="apple-mobile-web-app-title" content="MavunoSasa">
 
-    <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="apple-touch-icon" href="favicon.png">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=christmas2026">
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png?v=christmas2026">
+    <link rel="icon" type="image/png" sizes="192x192" href="favicon.png?v=christmas2026">
+    <link rel="shortcut icon" href="favicon.ico?v=christmas2026">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=christmas2026">
     <link rel="stylesheet" href="styles.css">
     <script>
         !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing identify alias people.set people.set_once set_config reset get_config get_property getFeatureFlag getFeatureFlagPayload isFeatureEnabled onFeatureFlags reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on off onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
@@ -75,7 +77,7 @@ posthog.init('phc_oRwfTSQhKdg7NC0OcBK9sGKuRRZEzWfdS892rZ6GF62', {
         <div class="container">
             <div class="nav-wrapper">
                 <a href="https://mavunosasa.co.tz/" class="logo-link" aria-label="MavunoSasa - Home">
-                    <img src="images/mavuno-sasa-logo.png" alt="MavunoSasa Logo" class="brand-logo-img">
+                    <img src="images/mavuno-sasa-logo-christmas.png" alt="MavunoSasa Christmas Logo" class="brand-logo-img">
                 </a>
                 <button class="mobile-menu-toggle" aria-label="Toggle menu">
                     <span></span>
@@ -145,6 +147,9 @@ posthog.init('phc_oRwfTSQhKdg7NC0OcBK9sGKuRRZEzWfdS892rZ6GF62', {
                 </div>
             </div>
         </div>
+
+        <!-- Festive Glowing Snowfall Overlay -->
+        <div class="festive-snowfall hero-snowfall" id="heroSnowfall" aria-hidden="true"></div>
 
         <!-- Carousel Controls -->
         <button class="carousel-control prev" aria-label="Previous slide">
@@ -883,12 +888,34 @@ posthog.init('phc_oRwfTSQhKdg7NC0OcBK9sGKuRRZEzWfdS892rZ6GF62', {
     </section>
 
     <!-- Footer -->
-    <footer class="footer">
+    <footer class="footer footer-festive">
+        <!-- Festive Evergreen Pine Garland with Glowing Fairy Lights & Gold Stars -->
+        <div class="footer-garland" aria-hidden="true"></div>
+
+        <!-- Ambient Clipped Layer: Glowing Falling Snowies & Twinkling Golden Stardust -->
+        <div class="footer-ambient" aria-hidden="true">
+            <div class="festive-snowfall footer-snowfall" id="footerSnowfall"></div>
+        </div>
+
+        <!-- Glowing Christmas Tree with Presents (Star Rises Above Top Garland, Grounded at Bottom) -->
+        <div class="footer-christmas-tree" aria-hidden="true">
+            <div class="footer-tree-glow"></div>
+            <div class="footer-tree-shadow"></div>
+            <img src="images/christmas-tree.png" alt="" class="footer-tree-img" loading="lazy">
+            <div class="footer-tree-base-shade"></div>
+            <span class="footer-tree-sparkle s1"></span>
+            <span class="footer-tree-sparkle s2"></span>
+            <span class="footer-tree-sparkle s3"></span>
+            <span class="footer-tree-sparkle s4"></span>
+            <span class="footer-tree-sparkle s5"></span>
+            <span class="footer-tree-sparkle s6"></span>
+        </div>
+
         <div class="container">
             <div class="footer-content">
                 <div class="footer-section">
                     <div class="footer-brand-badge" style="display: inline-flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.09); padding: 8px 18px; border-radius: 9999px; margin-bottom: 1.25rem; border: 1px solid rgba(255,255,255,0.18);">
-                        <img src="images/mavuno-sasa-icon.png" alt="MavunoSasa Icon" style="height: 32px; width: 32px; object-fit: contain;">
+                        <img src="images/mavuno-sasa-icon-christmas.png" alt="MavunoSasa Christmas Icon" style="height: 36px; width: 36px; object-fit: contain;">
                         <span style="font-family: 'Sora', sans-serif; font-weight: 800; font-size: 1.25rem; color: #ffffff; letter-spacing: -0.02em;">Mavuno<span style="color: #E5A823;">Sasa</span></span>
                     </div>
                     <p>Empowering farmers, transforming communities across Tanzania.</p>

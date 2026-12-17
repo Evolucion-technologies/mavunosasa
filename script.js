@@ -521,3 +521,162 @@ style.textContent = `
     }
 `;
 document.head.appendChild(style);
+
+// ==========================================
+// FESTIVE CHRISTMAS GLOWING SNOWFALL & STARDUST
+// ==========================================
+(function initFestiveHolidayEffects() {
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+
+    function createFlakeSvg(color) {
+        const svg = document.createElementNS(SVG_NS, 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', color);
+        svg.setAttribute('stroke-width', '1.7');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.style.width = '100%';
+        svg.style.height = '100%';
+
+        const parts = [
+            ['line', { x1: 12, y1: 2, x2: 12, y2: 22 }],
+            ['line', { x1: 3.34, y1: 7, x2: 20.66, y2: 17 }],
+            ['line', { x1: 20.66, y1: 7, x2: 3.34, y2: 17 }],
+            ['polyline', { points: '9.5,4.5 12,7 14.5,4.5' }],
+            ['polyline', { points: '9.5,19.5 12,17 14.5,19.5' }],
+            ['polyline', { points: '5.5,10.5 7.5,9.4 6.5,7.2' }],
+            ['polyline', { points: '18.5,13.5 16.5,14.6 17.5,16.8' }],
+            ['polyline', { points: '18.5,10.5 16.5,9.4 17.5,7.2' }],
+            ['polyline', { points: '5.5,13.5 7.5,14.6 6.5,16.8' }],
+            ['circle', { cx: 12, cy: 12, r: 1.5, fill: color, stroke: 'none' }],
+        ];
+        parts.forEach(([tag, attrs]) => {
+            const el = document.createElementNS(SVG_NS, tag);
+            Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+            svg.appendChild(el);
+        });
+        return svg;
+    }
+
+    function createSparkleSvg(color) {
+        const svg = document.createElementNS(SVG_NS, 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', color);
+        svg.style.width = '100%';
+        svg.style.height = '100%';
+        const path = document.createElementNS(SVG_NS, 'path');
+        path.setAttribute('d', 'M12 1.5L14.3 9.7L22.5 12L14.3 14.3L12 22.5L9.7 14.3L1.5 12L9.7 9.7L12 1.5Z');
+        svg.appendChild(path);
+        return svg;
+    }
+
+    function populateSnowfall(container, count, palette, travelPx, seedOffset) {
+        if (!container) return;
+        const frag = document.createDocumentFragment();
+        const kinds = ['flake', 'sparkle', 'orb'];
+
+        for (let i = 0; i < count; i++) {
+            // Deterministic pseudo-random distribution so every visit looks balanced and natural
+            const n = i + seedOffset;
+            const left = ((i * 100) / count + ((n * 19) % 7) - 3 + 100) % 98 + 1;
+            const kind = kinds[n % 3];
+            const colorSpec = palette[n % palette.length];
+            const size = kind === 'flake'
+                ? 13 + ((n * 7) % 9)
+                : kind === 'sparkle'
+                    ? 9 + ((n * 5) % 6)
+                    : 5 + ((n * 3) % 5);
+            const duration = 9.5 + ((n * 13) % 65) / 10;
+            const delay = -((n * 3.17) % duration);
+            const drift = (n % 2 === 0 ? 1 : -1) * (14 + ((n * 11) % 18));
+            const twinkleDuration = 1.8 + ((n * 7) % 14) / 10;
+            const maxOpacity = kind === 'orb' ? 0.78 : 0.9;
+
+            const faller = document.createElement('span');
+            faller.className = 'snow-faller';
+            faller.style.left = `${left.toFixed(2)}%`;
+            faller.style.width = `${size}px`;
+            faller.style.height = `${size}px`;
+            faller.style.animationDuration = `${duration.toFixed(2)}s`;
+            faller.style.animationDelay = `${delay.toFixed(2)}s`;
+            faller.style.setProperty('--snow-drift', `${drift}px`);
+            faller.style.setProperty('--snow-max-opacity', String(maxOpacity));
+            faller.style.setProperty('--snow-travel', `${travelPx}px`);
+
+            const glitter = document.createElement('span');
+            glitter.className = 'snow-glitter';
+            glitter.style.animationDuration = `${twinkleDuration.toFixed(2)}s`;
+            glitter.style.animationDelay = `${((n * 0.41) % 2.4).toFixed(2)}s`;
+            glitter.style.filter = `drop-shadow(0 0 6px ${colorSpec.glow})`;
+
+            if (kind === 'flake') {
+                glitter.appendChild(createFlakeSvg(colorSpec.color));
+            } else if (kind === 'sparkle') {
+                glitter.appendChild(createSparkleSvg(colorSpec.color));
+            } else {
+                const orb = document.createElement('span');
+                orb.className = 'snow-orb';
+                orb.style.background = `radial-gradient(circle at 35% 35%, #ffffff 0%, ${colorSpec.color} 65%, transparent 100%)`;
+                glitter.appendChild(orb);
+            }
+
+            faller.appendChild(glitter);
+            frag.appendChild(faller);
+        }
+
+        container.appendChild(frag);
+    }
+
+    function populateFooterStardust(container) {
+        if (!container) return;
+        const frag = document.createDocumentFragment();
+        const dots = 34;
+        for (let i = 0; i < dots; i++) {
+            const dot = document.createElement('span');
+            dot.className = 'footer-stardust';
+            const left = ((i * 29 + 7) % 96) + 2;
+            const top = ((i * 37 + 11) % 86) + 8;
+            const size = 2 + (i % 4);
+            const warm = i % 3 !== 0;
+            dot.style.left = `${left}%`;
+            dot.style.top = `${top}%`;
+            dot.style.width = `${size}px`;
+            dot.style.height = `${size}px`;
+            dot.style.background = warm ? '#fde68a' : '#ffffff';
+            dot.style.boxShadow = warm
+                ? '0 0 8px 2px rgba(251, 191, 36, 0.72)'
+                : '0 0 7px 2px rgba(255, 255, 255, 0.65)';
+            dot.style.animationDuration = `${(2.2 + (i % 5) * 0.65).toFixed(2)}s`;
+            dot.style.animationDelay = `${((i * 0.43) % 3.2).toFixed(2)}s`;
+            frag.appendChild(dot);
+        }
+        container.appendChild(frag);
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const heroPalette = [
+            { color: '#ffffff', glow: 'rgba(255, 255, 255, 0.8)' },
+            { color: '#fde68a', glow: 'rgba(251, 191, 36, 0.78)' },
+            { color: '#e0f2fe', glow: 'rgba(186, 230, 253, 0.75)' },
+            { color: '#fef08a', glow: 'rgba(245, 166, 35, 0.75)' },
+            { color: '#dcfce7', glow: 'rgba(134, 239, 172, 0.65)' },
+        ];
+        const footerPalette = [
+            { color: '#ffffff', glow: 'rgba(255, 255, 255, 0.85)' },
+            { color: '#fde68a', glow: 'rgba(251, 191, 36, 0.85)' },
+            { color: '#fef3c7', glow: 'rgba(245, 166, 35, 0.8)' },
+            { color: '#bae6fd', glow: 'rgba(186, 230, 253, 0.75)' },
+        ];
+
+        const heroSnow = document.getElementById('heroSnowfall');
+        if (heroSnow) {
+            populateSnowfall(heroSnow, 36, heroPalette, 820, 1);
+        }
+
+        const footerSnow = document.getElementById('footerSnowfall');
+        if (footerSnow) {
+            populateFooterStardust(footerSnow);
+            populateSnowfall(footerSnow, 32, footerPalette, 460, 17);
+        }
+    });
+})();
